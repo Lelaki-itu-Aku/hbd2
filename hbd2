@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Hari Lahir, Kitak❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght500;700&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --pink-primary: #db2777;
+            --pink-soft: #fff0f6;
+            --purple-main: #a855f7;
+            --bg-gradient: linear-gradient(180deg, #fdf4ff 0%, #fae8ff 100%);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: var(--bg-gradient);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Container Slide Utama */
+        .card-container {
+            padding: 20px;
+            max-width: 450px;
+            width: 95%;
+            z-index: 10;
+            animation: fadeIn 0.8s ease;
+        }
+
+        /* --- UI ELEMENTS --- */
+        .bubble-text {
+            background-color: var(--pink-soft);
+            border: 2px solid #fbcfe8;
+            padding: 25px 20px;
+            border-radius: 25px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+            margin-bottom: 20px;
+        }
+
+        .bubble-text h1, .bubble-text h2 {
+            color: var(--pink-primary);
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.7rem;
+            line-height: 1.3;
+        }
+
+        .btn-main {
+            background: linear-gradient(135deg, #ec4899, #d946ef);
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(236, 72, 153, 0.3);
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        .btn-main:hover { transform: scale(1.05); }
+
+        /* --- PAGE 3: PRANK BUTTONS --- */
+        .prank-btn {
+            position: fixed;
+            bottom: 20px;
+	    right: 20px;
+	    z-index: 9999;
+            background: linear-gradient(135deg, #e056fd, #be2edd);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        /* --- PAGE 6: LOVE METER UI --- */
+        .love-meter-title {
+            color: #9d174d;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+
+        .love-label-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .love-label {
+            color: #be185d;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .hd-tag {
+            background: #be185d;
+            color: white;
+            font-size: 0.6rem;
+            padding: 1px 4px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        .love-progress-box {
+            width: 100%;
+            height: 40px;
+            background: #fee2e2;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid #fca5a5;
+            margin-bottom: 20px;
+        }
+
+        .love-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #f43f5e, #db2777, #ec4899);
+            border-radius: 20px;
+            transition: width 2.5s ease-in-out;
+        }
+
+        .heart-icons-row {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            font-size: 1.5rem;
+        }
+
+        .system-error-box {
+            background: #fff7ed;
+            border: 2px solid #fbbf24;
+            padding: 15px;
+            border-radius: 15px;
+            color: #92400e;
+            font-weight: 700;
+            margin-bottom: 30px;
+            display: none;
+            animation: shake 0.5s infinite;
+        }
+
+        .btn-surprise-last {
+            background: linear-gradient(135deg, #f97316, #ef4444);
+            color: white;
+            border: none;
+            padding: 14px 45px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 30px;
+            display: none;
+            box-shadow: 0 5px 15px rgba(239, 68, 68, 0.4);
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        /* --- PAGE 7: KAD UCAPAN AKHIR (EDISI KUCING) --- */
+        .final-card {
+            background: white;
+            border-radius: 24px;
+            padding: 35px 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid #fce7f3;
+            position: relative;
+        }
+
+        .final-title {
+            color: #db2777;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .final-message {
+            color: #4b5563;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        /* Gambar Kucing Hiasan Sekeliling Skrin */
+        .bg-cat-deco {
+            position: absolute;
+            width: 110px;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 1;
+            display: none;
+        }
+        .cat-top-left  { top: 5%; left: 5%; transform: rotate(-10deg); }
+        .cat-top-right { top: 5%; right: 5%; transform: rotate(10deg); }
+        .cat-bottom-left { bottom: 8%; left: 5%; transform: rotate(-5deg); }
+        .cat-bottom-right { bottom: 8%; right: 5%; transform: rotate(5deg); }
+
+        /* --- ANIMATIONS --- */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fall { to { transform: translateY(105vh) rotate(360deg); } }
+
+        .page { display: none; }
+        .active { display: block; }
+
+        .music-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            border: none;
+            width: 45px; height: 45px;
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            cursor: pointer; font-size: 1.2rem;
+            z-index: 100;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px; height: 10px; top: -10px;
+            border-radius: 50%;
+            animation: fall linear forwards;
+            z-index: 2;
+        }
+    </style>
+</head>
+<body>
+
+    <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=200" class="bg-cat-deco cat-top-left" alt="Cat 1">
+    <img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?w=200" class="bg-cat-deco cat-top-right" alt="Cat 2">
+    <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=200" class="bg-cat-deco cat-bottom-left" alt="Cat 3">
+    <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=200" class="bg-cat-deco cat-bottom-right" alt="Cat 4">
+
+    <button class="btn-sitok" onclick="bukaPopup()">klik sitok kitak 😹</button>
+    <button class="music-toggle" onclick="toggleMusic()">🎵</button>
+    <audio id="bg-music" loop><source src="music.mp3" type="audio/mpeg"></audio>
+    <div class="card-container page active" id="page-1">
+        <div style="font-size: 4.5rem; margin-bottom: 15
+
+function bukaPopup() {
+var target = document.getElementById("bahagianGambar"); 
+    target.style.display = "block";
+target.style.position = "fixed";
+    target.style.top = "50%";
+    target.style.left = "50%";
+    target.style.transform = "translate(-50%, -50%)";
+    target.style.zIndex = "10000";
